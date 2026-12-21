@@ -1,4 +1,28 @@
 {
+	"cosmolau/blog": {
+		"description": "Cosmo Lau's personal blog",
+		"language": "Astro",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/31976508?v=4",
+		"license": "MIT"
+	},
+	"cosmolau/husky": {
+		"description": "Git hooks made easy 🐶 woof! This fork is multiple-language docs. Support English and simplified Chinese.",
+		"language": "JavaScript",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/31976508?v=4",
+		"license": "MIT"
+	},
+	"cosmolau/oclif.github.io": {
+		"description": "docs for oclif, multi-language fork repository with Simplified Chinese support",
+		"language": "JavaScript",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/31976508?v=4",
+		"license": "BSD-3-Clause"
+	},
+	"cosmolau/site": {
+		"description": "The website for Hexo.",
+		"language": null,
+		"avatarUrl": "https://avatars.githubusercontent.com/u/31976508?v=4",
+		"license": "MIT"
+	},
 	"cuteleaf/firefly": {
 		"description": "🍀Firefly, fresh and aesthetic Astro blog theme template. ",
 		"language": "Astro",
@@ -9,6 +33,18 @@
 		"description": "✨A static blog template built with Astro. ",
 		"language": "Astro",
 		"avatarUrl": "https://avatars.githubusercontent.com/u/25200299?v=4",
+		"license": "MIT"
+	},
+	"saicaca/hexo-theme-vivia": {
+		"description": "A clean and minimalist theme for Hexo.",
+		"language": "Stylus",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/25200299?v=4",
+		"license": "MIT"
+	},
+	"sourcegit-scm/sourcegit": {
+		"description": "Windows/macOS/Linux GUI client for GIT users",
+		"language": "C#",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/358192591?v=4",
 		"license": "MIT"
 	}
 }
