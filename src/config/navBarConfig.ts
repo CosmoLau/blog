@@ -36,14 +36,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// 友链
-	// links.push(LinkPresets.Friends);
-
-	// 留言板
-	// links.push(LinkPresets.Guestbook);
-	// 动态
-	links.push(LinkPresets.Dynamic);
-
 	//社交及其子菜单
 	// links.push({
 	// 	name: "社交",
