@@ -93,7 +93,7 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.175.0"
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.11.0",
