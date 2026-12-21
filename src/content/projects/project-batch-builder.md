@@ -1,8 +1,7 @@
 ---
 title: "Cocos Creator 批量构建扩展插件"
-slug: batch-builder
+slug: project-batch-builder
 published: 2025-06-03
-order: 100
 description: "用于 Cocos Creator 的多场景单独批量构建插件"
 status: "published"
 tags:
