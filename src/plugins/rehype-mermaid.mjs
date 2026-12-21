@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
-import { assertSafeSvgForDom, initMerman, renderSvg } from "@mermanjs/web";
+import { createNodeEngine } from "@mermanjs/node";
+import { assertSelfContainedSvgForDom } from "@mermanjs/web";
+import { fromHtml } from "hast-util-from-html";
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
 import {
@@ -14,14 +15,9 @@ import {
 } from "./utils/diagramConstants.js";
 import { extractText } from "./utils/extractText.js";
 
-const mermanWasmUrl = import.meta.resolve(
-	"@mermanjs/web/pkg/merman_wasm_bg.wasm",
-);
-await initMerman({
-	wasm: {
-		module_or_path: await readFile(new URL(mermanWasmUrl)),
-	},
-});
+// @mermanjs/web 自 0.9 起仅支持浏览器运行时，构建期渲染改用 Node 原生引擎；
+// @mermanjs/web 仅用于校验输出的 SVG 可以安全插入 DOM
+const mermanEngine = await createNodeEngine();
 
 /**
  * 在构建时将 Mermaid 源码渲染为浅色和深色两套静态 SVG
@@ -39,24 +35,33 @@ function removeSvgMaxWidth(svg) {
 	return svg.replace(/(<svg[^>]*style="[^"]*?)max-width:\s*[^;]+;?/, "$1");
 }
 
-function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
-	const lightSvg = renderSvg(mermaidCode, {
-		host_theme: { preset: themeConfig.lightTheme },
-		svg: {
-			diagram_id: `mermaid-${diagramIndex}-light`,
-			pipeline: "parity",
-		},
+// merman 0.10 起使用 Options JSON schema 3：主题 = preset（设计组）× appearance（light/dark）
+function renderMermaidSvg(mermaidCode, preset, appearance, diagramId) {
+	return mermanEngine.renderSvgSync(mermaidCode, {
+		optionsJson: JSON.stringify({
+			version: 3,
+			theme: { preset, appearance },
+			svg: { diagram_id: diagramId, pipeline: "parity" },
+		}),
 	});
-	const darkSvg = renderSvg(mermaidCode, {
-		host_theme: { preset: themeConfig.darkTheme },
-		svg: {
-			diagram_id: `mermaid-${diagramIndex}-dark`,
-			pipeline: "parity",
-		},
-	});
+}
 
-	assertSafeSvgForDom(lightSvg);
-	assertSafeSvgForDom(darkSvg);
+function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
+	const lightSvg = renderMermaidSvg(
+		mermaidCode,
+		themeConfig.lightTheme,
+		"light",
+		`mermaid-${diagramIndex}-light`,
+	);
+	const darkSvg = renderMermaidSvg(
+		mermaidCode,
+		themeConfig.darkTheme,
+		"dark",
+		`mermaid-${diagramIndex}-dark`,
+	);
+
+	assertSelfContainedSvgForDom(lightSvg);
+	assertSelfContainedSvgForDom(darkSvg);
 
 	return {
 		lightSvg: removeSvgMaxWidth(lightSvg),
@@ -71,8 +76,8 @@ function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
  */
 export function rehypeMermaid(options = {}) {
 	const themeConfig = {
-		lightTheme: options.lightTheme || "editor-light",
-		darkTheme: options.darkTheme || "editor-dark",
+		lightTheme: options.lightTheme || "editor",
+		darkTheme: options.darkTheme || "editor",
 	};
 
 	return (tree) => {
@@ -126,16 +131,17 @@ export function rehypeMermaid(options = {}) {
 				return;
 			}
 
-			// 替换为静态 SVG（浅色 + 深色双版本，CSS 控制显示）
+			// 替换为静态 SVG（浅色 + 深色双版本，CSS 控制显示）。
+			// 用 fromHtml 把 SVG 字符串解析成 element 节点，而不是塞进 { type: "raw" }：
+			// MDX 的 hast-util-to-estree 不支持 raw 节点（会抛 "Cannot handle unknown node `raw`"），
+			// 解析成元素后 MDX / Markdown 两条渲染管线都能正常输出。
 			node.properties = { class: `${DIAGRAM_CONTAINER} ${MERMAID_CONTAINER}` };
+			const lightChildren = fromHtml(lightSvg, { fragment: true }).children;
+			const darkChildren = fromHtml(darkSvg, { fragment: true }).children;
 			node.children = [
 				h("div", { class: `${DIAGRAM_WRAPPER} ${MERMAID_WRAPPER}` }, [
-					h("div", { class: MERMAID_SVG_LIGHT }, [
-						{ type: "raw", value: lightSvg },
-					]),
-					h("div", { class: MERMAID_SVG_DARK }, [
-						{ type: "raw", value: darkSvg },
-					]),
+					h("div", { class: MERMAID_SVG_LIGHT }, lightChildren),
+					h("div", { class: MERMAID_SVG_DARK }, darkChildren),
 				]),
 			];
 		});

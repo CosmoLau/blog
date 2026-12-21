@@ -30,6 +30,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// 标签
 			LinkPresets.Tags,
+
+			// 系列
+			LinkPresets.Series,
 		],
 	});
 
@@ -63,6 +66,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			// 动态
 			LinkPresets.Dynamic,
+
+			// 项目
+			LinkPresets.Projects,
 
 			// 相册
 			// LinkPresets.Gallery,
@@ -173,6 +179,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/tags/",
 		icon: "material-symbols:tag-rounded",
 	},
+	Series: {
+		name: "系列",
+		url: "/series/",
+		icon: "material-symbols:layers",
+	},
 	Friends: {
 		name: "友链",
 		url: "/friends/",
@@ -190,6 +201,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/dynamic/",
 		icon: "material-symbols:forum-rounded",
 		pageKey: "dynamic",
+	},
+	Projects: {
+		name: "项目",
+		url: "/projects/",
+		icon: "material-symbols:rocket-launch",
+		pageKey: "projects",
 	},
 	Gallery: {
 		name: "相册",
