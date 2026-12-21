@@ -207,7 +207,9 @@ test.skip("tabs follow Firefly's theme hue in light and dark mode", async ({
 	}
 });
 
-test.skip("horizontal arrow navigation follows RTL direction", async ({ page }) => {
+test.skip("horizontal arrow navigation follows RTL direction", async ({
+	page,
+}) => {
 	await page.goto(article);
 	const group = page.locator(".rehype-code-group").first();
 	await expect(group).toHaveAttribute("data-rcg-enhanced", "");
