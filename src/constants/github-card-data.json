@@ -1,4 +1,22 @@
 {
+	"aliyun/ai-agent-handbook": {
+		"description": "A practical guide to building enterprise AI agents across their full lifecycle.",
+		"language": "JavaScript",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/941070?v=4",
+		"license": "Apache-2.0"
+	},
+	"asebrahim/malibridge": {
+		"description": "Play Steam and PC games on Android phones and tablets with a Mali GPU, on the device's own driver. Free.",
+		"language": "C",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/264076441?v=4",
+		"license": "GPL-3.0"
+	},
+	"bojieli/ai-agent-book": {
+		"description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+		"language": "Python",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/1421793?v=4",
+		"license": "Apache-2.0"
+	},
 	"cosmolau/blog": {
 		"description": "Cosmo Lau's personal blog",
 		"language": "Astro",
@@ -29,6 +47,12 @@
 		"avatarUrl": "https://avatars.githubusercontent.com/u/43440669?v=4",
 		"license": "MIT"
 	},
+	"jellyfin/jellyfin": {
+		"description": "The Free Software Media System - Server Backend & API",
+		"language": "C#",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/45698031?v=4",
+		"license": "GPL-2.0"
+	},
 	"saicaca/fuwari": {
 		"description": "✨A static blog template built with Astro. ",
 		"language": "Astro",
@@ -41,10 +65,22 @@
 		"avatarUrl": "https://avatars.githubusercontent.com/u/25200299?v=4",
 		"license": "MIT"
 	},
+	"sourcegit-org/sourcegit": {
+		"description": "Windows/macOS/Linux GUI client for GIT users",
+		"language": "C#",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/358192591?v=4",
+		"license": "MIT"
+	},
 	"sourcegit-scm/sourcegit": {
 		"description": "Windows/macOS/Linux GUI client for GIT users",
 		"language": "C#",
 		"avatarUrl": "https://avatars.githubusercontent.com/u/358192591?v=4",
 		"license": "MIT"
+	},
+	"t8y2/dbx": {
+		"description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
+		"language": "Rust",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/77960507?v=4",
+		"license": "Apache-2.0"
 	}
 }
