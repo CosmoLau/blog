@@ -29,12 +29,12 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Steam",
 			icon: "fa7-brands:steam",
-			url: "https://store.steampowered.com",
+			url: "https://steamcommunity.com/id/CosmoLau/",
 		},
 		{
 			name: "Email",
 			icon: "fa7-solid:envelope",
-			url: "cosmolau@qq.com",
+			url: "mailto:cosmolau@qq.com",
 			showName: false,
 		},
 		{
