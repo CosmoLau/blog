@@ -35,7 +35,7 @@ export const booknavConfig: BooknavGroup[] = [
 				title: "SourceGit",
 				url: "https://github.com/sourcegit-org/sourcegit",
 				desc: "SourceTree 的开源平替",
-				icon: "https://avatars.githubusercontent.com/u/358192591?s=60&v=4"
+				icon: "https://avatars.githubusercontent.com/u/358192591?s=60&v=4",
 			},
 			{
 				title: "DBX",
@@ -46,20 +46,20 @@ export const booknavConfig: BooknavGroup[] = [
 				title: "MaliBridge",
 				url: "https://github.com/ASEbrahim/MaliBridge",
 				desc: "适合中国宝宝的 SteamDeck 模拟器",
-				icon: "https://avatars.githubusercontent.com/u/333418672?s=60&v=4"
+				icon: "https://avatars.githubusercontent.com/u/333418672?s=60&v=4",
 			},
 			{
 				title: "Jellyfin",
 				url: "https://jellyfin.org/",
 				desc: "免费开源媒体库系统",
-				icon: "https://avatars.githubusercontent.com/u/45698031?s=60&v=4"
+				icon: "https://avatars.githubusercontent.com/u/45698031?s=60&v=4",
 			},
 			{
 				title: "TarkovTracker",
 				url: "https://tarkovtracker.org",
 				desc: "《逃离塔科夫》网页工具",
-			}
-		]
+			},
+		],
 	},
 	{
 		id: "dev",
