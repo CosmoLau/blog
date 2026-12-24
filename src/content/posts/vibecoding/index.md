@@ -5,6 +5,7 @@ tags: [Vibe Coding, GameJam, 经验分享]
 category: 分享
 description: 第三次参加 GameJam，但这次有所不同……
 image: ./CiGA2026_banner.avif
+slug: vibecoding
 ---
 # 初尝 Vibe Coding——在 GameJam 中进行实战
 
