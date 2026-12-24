@@ -25,6 +25,43 @@ export const booknavPageConfig: BooknavPageConfig = {
 // 每个数组项是一个分类组，分类组内的 items 是该分类下的书签
 export const booknavConfig: BooknavGroup[] = [
 	{
+		id: "using",
+		name: "我正在用",
+		icon: "material-symbols:award-star-outline",
+		desc: "好用，爱用，我正在用这些工具",
+		weight: 101,
+		items: [
+			{
+				title: "SourceGit",
+				url: "https://github.com/sourcegit-org/sourcegit",
+				desc: "SourceTree 的开源平替",
+				icon: "https://avatars.githubusercontent.com/u/358192591?s=60&v=4"
+			},
+			{
+				title: "DBX",
+				url: "https://dbxio.com/",
+				desc: "轻量级跨平台数据库管理工具",
+			},
+			{
+				title: "MaliBridge",
+				url: "https://github.com/ASEbrahim/MaliBridge",
+				desc: "适合中国宝宝的 SteamDeck 模拟器",
+				icon: "https://avatars.githubusercontent.com/u/333418672?s=60&v=4"
+			},
+			{
+				title: "Jellyfin",
+				url: "https://jellyfin.org/",
+				desc: "免费开源媒体库系统",
+				icon: "https://avatars.githubusercontent.com/u/45698031?s=60&v=4"
+			},
+			{
+				title: "TarkovTracker",
+				url: "https://tarkovtracker.org",
+				desc: "《逃离塔科夫》网页工具",
+			}
+		]
+	},
+	{
 		id: "dev",
 		name: "开发",
 		icon: "material-symbols:code-rounded",
